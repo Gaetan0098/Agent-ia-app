@@ -1,0 +1,909 @@
+{
+  "mis_a_jour": "2026-12-14T15:31+01:00",
+  "jour": "2026-12-11",
+  "date_debut": "2026-08-03",
+  "capital_initial": 2000.0,
+  "agent": {
+    "date": "2026-12-11",
+    "especes": 214.31,
+    "valeur_titres": 1820.79,
+    "valeur_brute": 2035.1,
+    "plus_values_latentes": 35.1,
+    "plus_values_realisees_non_imposees": 0,
+    "impot_estime_si_tout_vendu": 11.02,
+    "valeur_nette_estimee": 2024.08,
+    "frais_payes": 11.87,
+    "dividendes_nets_recus": 0.0,
+    "positions": [
+      {
+        "ticker": "SP5C.PA",
+        "quantite": 220,
+        "prix_eur": 5.492,
+        "valeur_eur": 1208.24,
+        "prix_de_revient_eur": 1183.07,
+        "plus_value_latente_eur": 25.17,
+        "poids": 0.5937
+      },
+      {
+        "ticker": "AAPL",
+        "quantite": 3,
+        "prix_eur": 204.1818,
+        "valeur_eur": 612.55,
+        "prix_de_revient_eur": 602.62,
+        "plus_value_latente_eur": 9.93,
+        "poids": 0.301
+      }
+    ]
+  },
+  "reference": {
+    "date": "2026-12-11",
+    "especes": 1.54,
+    "valeur_titres": 2043.02,
+    "valeur_brute": 2044.56,
+    "plus_values_latentes": 44.56,
+    "plus_values_realisees_non_imposees": 0,
+    "impot_estime_si_tout_vendu": 13.99,
+    "valeur_nette_estimee": 2030.56,
+    "frais_payes": 2.9,
+    "dividendes_nets_recus": 0.0,
+    "positions": [
+      {
+        "ticker": "SP5C.PA",
+        "quantite": 372,
+        "prix_eur": 5.492,
+        "valeur_eur": 2043.02,
+        "prix_de_revient_eur": 1998.46,
+        "plus_value_latente_eur": 44.56,
+        "poids": 0.9992
+      }
+    ]
+  },
+  "ordres_en_attente": [],
+  "derniers_ordres": [
+    {
+      "id": 1,
+      "date_decision": "2026-08-03",
+      "sens": "achat",
+      "ticker": "SP5C.PA",
+      "quantite": 220,
+      "raison": "Cœur du portefeuille sur le S&P 500 : diversifié et peu coûteux.",
+      "statut": "execute",
+      "date_execution": "2026-08-04",
+      "prix_local": 5.3644,
+      "prix_eur": 5.3644,
+      "montant_eur": 1180.17,
+      "frais_eur": 2.9,
+      "plus_value_eur": null,
+      "note": ""
+    },
+    {
+      "id": 2,
+      "date_decision": "2026-08-03",
+      "sens": "achat",
+      "ticker": "AAPL",
+      "quantite": 3,
+      "raison": "Tendance régulière ; je revends si le titre perd 10 % sous mon prix d'achat.",
+      "statut": "execute",
+      "date_execution": "2026-08-04",
+      "prix_local": 217.6705,
+      "prix_eur": 197.8822,
+      "montant_eur": 593.65,
+      "frais_eur": 8.97,
+      "plus_value_eur": null,
+      "note": ""
+    }
+  ],
+  "journal": [
+    {
+      "date": "2026-11-16",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-17",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-18",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-19",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-20",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-23",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-24",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-25",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-26",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-27",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-11-30",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-01",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-02",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-03",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-04",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-07",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-08",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-09",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-10",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    },
+    {
+      "date": "2026-12-11",
+      "resume": "Rien de nouveau : je garde mes positions. Aucun signal assez fort pour justifier des frais.",
+      "ordres": [],
+      "evenements": [],
+      "cout_usd": 0.004
+    }
+  ],
+  "historique": [
+    {
+      "date": "2026-08-03",
+      "agent_net": 2000.0,
+      "reference_net": 2000.0,
+      "agent_brut": 2000.0,
+      "reference_brut": 2000.0
+    },
+    {
+      "date": "2026-08-04",
+      "agent_net": 1968.81,
+      "reference_net": 1975.37,
+      "agent_brut": 1968.81,
+      "reference_brut": 1975.37
+    },
+    {
+      "date": "2026-08-05",
+      "agent_net": 1969.52,
+      "reference_net": 1976.12,
+      "agent_brut": 1969.52,
+      "reference_brut": 1976.12
+    },
+    {
+      "date": "2026-08-06",
+      "agent_net": 1970.24,
+      "reference_net": 1976.86,
+      "agent_brut": 1970.24,
+      "reference_brut": 1976.86
+    },
+    {
+      "date": "2026-08-07",
+      "agent_net": 1970.95,
+      "reference_net": 1977.6,
+      "agent_brut": 1970.95,
+      "reference_brut": 1977.6
+    },
+    {
+      "date": "2026-08-10",
+      "agent_net": 1971.66,
+      "reference_net": 1978.35,
+      "agent_brut": 1971.66,
+      "reference_brut": 1978.35
+    },
+    {
+      "date": "2026-08-11",
+      "agent_net": 1972.38,
+      "reference_net": 1979.09,
+      "agent_brut": 1972.38,
+      "reference_brut": 1979.09
+    },
+    {
+      "date": "2026-08-12",
+      "agent_net": 1973.09,
+      "reference_net": 1979.84,
+      "agent_brut": 1973.09,
+      "reference_brut": 1979.84
+    },
+    {
+      "date": "2026-08-13",
+      "agent_net": 1973.8,
+      "reference_net": 1980.58,
+      "agent_brut": 1973.8,
+      "reference_brut": 1980.58
+    },
+    {
+      "date": "2026-08-14",
+      "agent_net": 1974.51,
+      "reference_net": 1981.32,
+      "agent_brut": 1974.51,
+      "reference_brut": 1981.32
+    },
+    {
+      "date": "2026-08-17",
+      "agent_net": 1975.23,
+      "reference_net": 1982.07,
+      "agent_brut": 1975.23,
+      "reference_brut": 1982.07
+    },
+    {
+      "date": "2026-08-18",
+      "agent_net": 1975.94,
+      "reference_net": 1982.81,
+      "agent_brut": 1975.94,
+      "reference_brut": 1982.81
+    },
+    {
+      "date": "2026-08-19",
+      "agent_net": 1976.65,
+      "reference_net": 1983.56,
+      "agent_brut": 1976.65,
+      "reference_brut": 1983.56
+    },
+    {
+      "date": "2026-08-20",
+      "agent_net": 1977.36,
+      "reference_net": 1984.3,
+      "agent_brut": 1977.36,
+      "reference_brut": 1984.3
+    },
+    {
+      "date": "2026-08-21",
+      "agent_net": 1978.08,
+      "reference_net": 1985.04,
+      "agent_brut": 1978.08,
+      "reference_brut": 1985.04
+    },
+    {
+      "date": "2026-08-24",
+      "agent_net": 1978.79,
+      "reference_net": 1985.79,
+      "agent_brut": 1978.79,
+      "reference_brut": 1985.79
+    },
+    {
+      "date": "2026-08-25",
+      "agent_net": 1979.5,
+      "reference_net": 1986.53,
+      "agent_brut": 1979.5,
+      "reference_brut": 1986.53
+    },
+    {
+      "date": "2026-08-26",
+      "agent_net": 1980.22,
+      "reference_net": 1987.28,
+      "agent_brut": 1980.22,
+      "reference_brut": 1987.28
+    },
+    {
+      "date": "2026-08-27",
+      "agent_net": 1980.93,
+      "reference_net": 1988.02,
+      "agent_brut": 1980.93,
+      "reference_brut": 1988.02
+    },
+    {
+      "date": "2026-08-28",
+      "agent_net": 1981.64,
+      "reference_net": 1988.76,
+      "agent_brut": 1981.64,
+      "reference_brut": 1988.76
+    },
+    {
+      "date": "2026-08-31",
+      "agent_net": 1982.35,
+      "reference_net": 1989.51,
+      "agent_brut": 1982.35,
+      "reference_brut": 1989.51
+    },
+    {
+      "date": "2026-09-01",
+      "agent_net": 1983.07,
+      "reference_net": 1990.25,
+      "agent_brut": 1983.07,
+      "reference_brut": 1990.25
+    },
+    {
+      "date": "2026-09-02",
+      "agent_net": 1983.78,
+      "reference_net": 1991.0,
+      "agent_brut": 1983.78,
+      "reference_brut": 1991.0
+    },
+    {
+      "date": "2026-09-03",
+      "agent_net": 1984.49,
+      "reference_net": 1991.74,
+      "agent_brut": 1984.49,
+      "reference_brut": 1991.74
+    },
+    {
+      "date": "2026-09-04",
+      "agent_net": 1985.2,
+      "reference_net": 1992.48,
+      "agent_brut": 1985.2,
+      "reference_brut": 1992.48
+    },
+    {
+      "date": "2026-09-07",
+      "agent_net": 1985.92,
+      "reference_net": 1993.23,
+      "agent_brut": 1985.92,
+      "reference_brut": 1993.23
+    },
+    {
+      "date": "2026-09-08",
+      "agent_net": 1986.63,
+      "reference_net": 1993.97,
+      "agent_brut": 1986.63,
+      "reference_brut": 1993.97
+    },
+    {
+      "date": "2026-09-09",
+      "agent_net": 1987.34,
+      "reference_net": 1994.72,
+      "agent_brut": 1987.34,
+      "reference_brut": 1994.72
+    },
+    {
+      "date": "2026-09-10",
+      "agent_net": 1988.06,
+      "reference_net": 1995.46,
+      "agent_brut": 1988.06,
+      "reference_brut": 1995.46
+    },
+    {
+      "date": "2026-09-11",
+      "agent_net": 1988.77,
+      "reference_net": 1996.2,
+      "agent_brut": 1988.77,
+      "reference_brut": 1996.2
+    },
+    {
+      "date": "2026-09-14",
+      "agent_net": 1989.48,
+      "reference_net": 1996.95,
+      "agent_brut": 1989.48,
+      "reference_brut": 1996.95
+    },
+    {
+      "date": "2026-09-15",
+      "agent_net": 1990.19,
+      "reference_net": 1997.69,
+      "agent_brut": 1990.19,
+      "reference_brut": 1997.69
+    },
+    {
+      "date": "2026-09-16",
+      "agent_net": 1990.91,
+      "reference_net": 1998.44,
+      "agent_brut": 1990.91,
+      "reference_brut": 1998.44
+    },
+    {
+      "date": "2026-09-17",
+      "agent_net": 1991.62,
+      "reference_net": 1999.18,
+      "agent_brut": 1991.62,
+      "reference_brut": 1999.18
+    },
+    {
+      "date": "2026-09-18",
+      "agent_net": 1992.33,
+      "reference_net": 1999.92,
+      "agent_brut": 1992.33,
+      "reference_brut": 1999.92
+    },
+    {
+      "date": "2026-09-21",
+      "agent_net": 1993.04,
+      "reference_net": 2000.46,
+      "agent_brut": 1993.04,
+      "reference_brut": 2000.67
+    },
+    {
+      "date": "2026-09-22",
+      "agent_net": 1993.76,
+      "reference_net": 2000.96,
+      "agent_brut": 1993.76,
+      "reference_brut": 2001.41
+    },
+    {
+      "date": "2026-09-23",
+      "agent_net": 1994.47,
+      "reference_net": 2001.48,
+      "agent_brut": 1994.47,
+      "reference_brut": 2002.16
+    },
+    {
+      "date": "2026-09-24",
+      "agent_net": 1995.18,
+      "reference_net": 2001.99,
+      "agent_brut": 1995.18,
+      "reference_brut": 2002.9
+    },
+    {
+      "date": "2026-09-25",
+      "agent_net": 1995.9,
+      "reference_net": 2002.49,
+      "agent_brut": 1995.9,
+      "reference_brut": 2003.64
+    },
+    {
+      "date": "2026-09-28",
+      "agent_net": 1996.61,
+      "reference_net": 2003.01,
+      "agent_brut": 1996.61,
+      "reference_brut": 2004.39
+    },
+    {
+      "date": "2026-09-29",
+      "agent_net": 1997.32,
+      "reference_net": 2003.52,
+      "agent_brut": 1997.32,
+      "reference_brut": 2005.13
+    },
+    {
+      "date": "2026-09-30",
+      "agent_net": 1998.03,
+      "reference_net": 2004.03,
+      "agent_brut": 1998.03,
+      "reference_brut": 2005.88
+    },
+    {
+      "date": "2026-10-01",
+      "agent_net": 1998.75,
+      "reference_net": 2004.54,
+      "agent_brut": 1998.75,
+      "reference_brut": 2006.62
+    },
+    {
+      "date": "2026-10-02",
+      "agent_net": 1999.46,
+      "reference_net": 2005.05,
+      "agent_brut": 1999.46,
+      "reference_brut": 2007.36
+    },
+    {
+      "date": "2026-10-05",
+      "agent_net": 2000.12,
+      "reference_net": 2005.56,
+      "agent_brut": 2000.17,
+      "reference_brut": 2008.11
+    },
+    {
+      "date": "2026-10-06",
+      "agent_net": 2000.6,
+      "reference_net": 2006.07,
+      "agent_brut": 2000.88,
+      "reference_brut": 2008.85
+    },
+    {
+      "date": "2026-10-07",
+      "agent_net": 2001.1,
+      "reference_net": 2006.58,
+      "agent_brut": 2001.6,
+      "reference_brut": 2009.6
+    },
+    {
+      "date": "2026-10-08",
+      "agent_net": 2001.59,
+      "reference_net": 2007.09,
+      "agent_brut": 2002.31,
+      "reference_brut": 2010.34
+    },
+    {
+      "date": "2026-10-09",
+      "agent_net": 2002.07,
+      "reference_net": 2007.6,
+      "agent_brut": 2003.02,
+      "reference_brut": 2011.08
+    },
+    {
+      "date": "2026-10-12",
+      "agent_net": 2002.57,
+      "reference_net": 2008.11,
+      "agent_brut": 2003.74,
+      "reference_brut": 2011.83
+    },
+    {
+      "date": "2026-10-13",
+      "agent_net": 2003.05,
+      "reference_net": 2008.62,
+      "agent_brut": 2004.45,
+      "reference_brut": 2012.57
+    },
+    {
+      "date": "2026-10-14",
+      "agent_net": 2003.54,
+      "reference_net": 2009.14,
+      "agent_brut": 2005.16,
+      "reference_brut": 2013.32
+    },
+    {
+      "date": "2026-10-15",
+      "agent_net": 2004.03,
+      "reference_net": 2009.64,
+      "agent_brut": 2005.87,
+      "reference_brut": 2014.06
+    },
+    {
+      "date": "2026-10-16",
+      "agent_net": 2004.52,
+      "reference_net": 2010.15,
+      "agent_brut": 2006.59,
+      "reference_brut": 2014.8
+    },
+    {
+      "date": "2026-10-19",
+      "agent_net": 2005.01,
+      "reference_net": 2010.67,
+      "agent_brut": 2007.3,
+      "reference_brut": 2015.55
+    },
+    {
+      "date": "2026-10-20",
+      "agent_net": 2005.5,
+      "reference_net": 2011.17,
+      "agent_brut": 2008.01,
+      "reference_brut": 2016.29
+    },
+    {
+      "date": "2026-10-21",
+      "agent_net": 2005.98,
+      "reference_net": 2011.69,
+      "agent_brut": 2008.72,
+      "reference_brut": 2017.04
+    },
+    {
+      "date": "2026-10-22",
+      "agent_net": 2006.48,
+      "reference_net": 2012.19,
+      "agent_brut": 2009.44,
+      "reference_brut": 2017.78
+    },
+    {
+      "date": "2026-10-23",
+      "agent_net": 2006.96,
+      "reference_net": 2012.7,
+      "agent_brut": 2010.15,
+      "reference_brut": 2018.52
+    },
+    {
+      "date": "2026-10-26",
+      "agent_net": 2007.45,
+      "reference_net": 2013.22,
+      "agent_brut": 2010.86,
+      "reference_brut": 2019.27
+    },
+    {
+      "date": "2026-10-27",
+      "agent_net": 2007.95,
+      "reference_net": 2013.72,
+      "agent_brut": 2011.58,
+      "reference_brut": 2020.01
+    },
+    {
+      "date": "2026-10-28",
+      "agent_net": 2008.43,
+      "reference_net": 2014.24,
+      "agent_brut": 2012.29,
+      "reference_brut": 2020.76
+    },
+    {
+      "date": "2026-10-29",
+      "agent_net": 2008.92,
+      "reference_net": 2014.75,
+      "agent_brut": 2013.0,
+      "reference_brut": 2021.5
+    },
+    {
+      "date": "2026-10-30",
+      "agent_net": 2009.4,
+      "reference_net": 2015.25,
+      "agent_brut": 2013.71,
+      "reference_brut": 2022.24
+    },
+    {
+      "date": "2026-11-02",
+      "agent_net": 2009.9,
+      "reference_net": 2015.77,
+      "agent_brut": 2014.43,
+      "reference_brut": 2022.99
+    },
+    {
+      "date": "2026-11-03",
+      "agent_net": 2010.39,
+      "reference_net": 2016.28,
+      "agent_brut": 2015.14,
+      "reference_brut": 2023.73
+    },
+    {
+      "date": "2026-11-04",
+      "agent_net": 2010.87,
+      "reference_net": 2016.79,
+      "agent_brut": 2015.85,
+      "reference_brut": 2024.48
+    },
+    {
+      "date": "2026-11-05",
+      "agent_net": 2011.36,
+      "reference_net": 2017.3,
+      "agent_brut": 2016.56,
+      "reference_brut": 2025.22
+    },
+    {
+      "date": "2026-11-06",
+      "agent_net": 2011.86,
+      "reference_net": 2017.8,
+      "agent_brut": 2017.28,
+      "reference_brut": 2025.96
+    },
+    {
+      "date": "2026-11-09",
+      "agent_net": 2012.34,
+      "reference_net": 2018.32,
+      "agent_brut": 2017.99,
+      "reference_brut": 2026.71
+    },
+    {
+      "date": "2026-11-10",
+      "agent_net": 2012.83,
+      "reference_net": 2018.83,
+      "agent_brut": 2018.7,
+      "reference_brut": 2027.45
+    },
+    {
+      "date": "2026-11-11",
+      "agent_net": 2013.32,
+      "reference_net": 2019.34,
+      "agent_brut": 2019.42,
+      "reference_brut": 2028.2
+    },
+    {
+      "date": "2026-11-12",
+      "agent_net": 2013.81,
+      "reference_net": 2019.85,
+      "agent_brut": 2020.13,
+      "reference_brut": 2028.94
+    },
+    {
+      "date": "2026-11-13",
+      "agent_net": 2014.3,
+      "reference_net": 2020.36,
+      "agent_brut": 2020.84,
+      "reference_brut": 2029.68
+    },
+    {
+      "date": "2026-11-16",
+      "agent_net": 2014.78,
+      "reference_net": 2020.87,
+      "agent_brut": 2021.55,
+      "reference_brut": 2030.43
+    },
+    {
+      "date": "2026-11-17",
+      "agent_net": 2015.28,
+      "reference_net": 2021.38,
+      "agent_brut": 2022.27,
+      "reference_brut": 2031.17
+    },
+    {
+      "date": "2026-11-18",
+      "agent_net": 2015.77,
+      "reference_net": 2021.9,
+      "agent_brut": 2022.98,
+      "reference_brut": 2031.92
+    },
+    {
+      "date": "2026-11-19",
+      "agent_net": 2016.25,
+      "reference_net": 2022.4,
+      "agent_brut": 2023.69,
+      "reference_brut": 2032.66
+    },
+    {
+      "date": "2026-11-20",
+      "agent_net": 2016.74,
+      "reference_net": 2022.91,
+      "agent_brut": 2024.4,
+      "reference_brut": 2033.4
+    },
+    {
+      "date": "2026-11-23",
+      "agent_net": 2017.23,
+      "reference_net": 2023.42,
+      "agent_brut": 2025.12,
+      "reference_brut": 2034.15
+    },
+    {
+      "date": "2026-11-24",
+      "agent_net": 2017.72,
+      "reference_net": 2023.93,
+      "agent_brut": 2025.83,
+      "reference_brut": 2034.89
+    },
+    {
+      "date": "2026-11-25",
+      "agent_net": 2018.21,
+      "reference_net": 2024.45,
+      "agent_brut": 2026.54,
+      "reference_brut": 2035.64
+    },
+    {
+      "date": "2026-11-26",
+      "agent_net": 2018.7,
+      "reference_net": 2024.95,
+      "agent_brut": 2027.26,
+      "reference_brut": 2036.38
+    },
+    {
+      "date": "2026-11-27",
+      "agent_net": 2019.19,
+      "reference_net": 2025.46,
+      "agent_brut": 2027.97,
+      "reference_brut": 2037.12
+    },
+    {
+      "date": "2026-11-30",
+      "agent_net": 2019.67,
+      "reference_net": 2025.98,
+      "agent_brut": 2028.68,
+      "reference_brut": 2037.87
+    },
+    {
+      "date": "2026-12-01",
+      "agent_net": 2020.16,
+      "reference_net": 2026.48,
+      "agent_brut": 2029.39,
+      "reference_brut": 2038.61
+    },
+    {
+      "date": "2026-12-02",
+      "agent_net": 2020.66,
+      "reference_net": 2027.0,
+      "agent_brut": 2030.11,
+      "reference_brut": 2039.36
+    },
+    {
+      "date": "2026-12-03",
+      "agent_net": 2021.14,
+      "reference_net": 2027.51,
+      "agent_brut": 2030.82,
+      "reference_brut": 2040.1
+    },
+    {
+      "date": "2026-12-04",
+      "agent_net": 2021.63,
+      "reference_net": 2028.01,
+      "agent_brut": 2031.53,
+      "reference_brut": 2040.84
+    },
+    {
+      "date": "2026-12-07",
+      "agent_net": 2022.12,
+      "reference_net": 2028.53,
+      "agent_brut": 2032.24,
+      "reference_brut": 2041.59
+    },
+    {
+      "date": "2026-12-08",
+      "agent_net": 2022.61,
+      "reference_net": 2029.04,
+      "agent_brut": 2032.96,
+      "reference_brut": 2042.33
+    },
+    {
+      "date": "2026-12-09",
+      "agent_net": 2023.1,
+      "reference_net": 2029.55,
+      "agent_brut": 2033.67,
+      "reference_brut": 2043.08
+    },
+    {
+      "date": "2026-12-10",
+      "agent_net": 2023.58,
+      "reference_net": 2030.06,
+      "agent_brut": 2034.38,
+      "reference_brut": 2043.82
+    },
+    {
+      "date": "2026-12-11",
+      "agent_net": 2024.08,
+      "reference_net": 2030.56,
+      "agent_brut": 2035.1,
+      "reference_brut": 2044.56
+    }
+  ],
+  "cout_ia_usd_cumule": 0.38,
+  "cout_ia_usd_mois": 0.036,
+  "budget_ia_usd_mois": 4.0,
+  "lecons": "- Sur 2 000 €, un ordre US coûte ~0,9 % : n'acheter des actions US que par lots d'au moins 500 €.\n- Ne pas réagir à une seule actualité."
+}

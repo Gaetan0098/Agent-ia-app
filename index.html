@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent IA</title>
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Agent IA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d1f22; --muted: #6b7078; --line: #e7e9ec;
+    --agent: #257de0; --ref: #f47230; --up: #1f8a4c; --down: #c8372d; --chip: #eef1f5;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121314; --card: #1d1f21; --text: #eceef0; --muted: #9aa0a8; --line: #2e3134;
+      --agent: #4a9af0; --ref: #f47230; --up: #4cc07a; --down: #ff6b5e; --chip: #2a2d31;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  body { padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: 0 auto; padding: 0 14px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 2px 10px; }
+  header h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  header .maj { color: var(--muted); font-size: 12.5px; }
+  .actions { display: flex; gap: 6px; }
+  button.icone { border: 0; background: var(--card); color: var(--text); width: 38px; height: 38px;
+    border-radius: 50%; font-size: 17px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  button.icone:active { transform: scale(.94); }
+  .card { background: var(--card); border-radius: var(--radius); padding: 16px; margin: 0 0 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    margin: 0 0 10px; font-weight: 600; }
+  .hero .label { color: var(--muted); font-size: 13px; }
+  .hero .valeur { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+    font-variant-numeric: tabular-nums; }
+  .perf { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .mini { background: var(--chip); border-radius: 12px; padding: 10px 12px; }
+  .mini .k { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .mini .v { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pastille { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+  .pastille.agent { background: var(--agent); }
+  .pastille.ref { background: repeating-linear-gradient(90deg, var(--ref) 0 4px, transparent 4px 6px); }
+  .periodes { display: flex; gap: 6px; margin-bottom: 8px; }
+  .periodes button { border: 0; background: var(--chip); color: var(--text); padding: 6px 12px;
+    border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .periodes button.actif { background: var(--text); color: var(--card); }
+  .graph { position: relative; touch-action: pan-y; }
+  .graph svg { display: block; width: 100%; overflow: visible; }
+  .graph .axe { fill: var(--muted); font-size: 11px; }
+  .graph .grille { stroke: var(--line); stroke-width: 1; }
+  .graph .etiq { fill: var(--text); font-size: 11.5px; font-weight: 600; }
+  .bulle { position: absolute; pointer-events: none; background: var(--text); color: var(--card);
+    font-size: 12px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translateX(-50%);
+    top: -6px; display: none; font-variant-numeric: tabular-nums; }
+  .legende { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .legende span { display: inline-flex; align-items: center; gap: 6px; }
+  .ligne { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0;
+    border-top: 1px solid var(--line); }
+  .ligne:first-of-type { border-top: 0; padding-top: 2px; }
+  .ligne .t { font-weight: 650; }
+  .ligne .s { color: var(--muted); font-size: 12.5px; }
+  .ligne .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .poids { grid-column: 1 / -1; height: 4px; background: var(--chip); border-radius: 2px; overflow: hidden; }
+  .poids i { display: block; height: 100%; background: var(--agent); border-radius: 2px; }
+  .jour { border-top: 1px solid var(--line); padding: 12px 0; }
+  .jour:first-of-type { border-top: 0; padding-top: 0; }
+  .jour .d { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .jour p { margin: 0; white-space: pre-wrap; }
+  .ordre { display: inline-block; margin: 6px 6px 0 0; padding: 3px 9px; border-radius: 999px;
+    background: var(--chip); font-size: 12.5px; font-weight: 600; }
+  .ordre.achat::before { content: "▲ "; color: var(--up); }
+  .ordre.vente::before { content: "▼ "; color: var(--down); }
+  .raison { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .vide { color: var(--muted); }
+  .lecons { white-space: pre-wrap; margin: 0; }
+  .jauge { height: 8px; background: var(--chip); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+  .jauge i { display: block; height: 100%; background: var(--agent); }
+  .plus { border: 0; background: none; color: var(--agent); font-size: 14px; padding: 8px 0 0; cursor: pointer; }
+  .alerte { background: #fff4e5; color: #7a4a00; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 14px; }
+  @media (prefers-color-scheme: dark) { .alerte { background: #3a2a10; color: #ffd9a0; } }
+  .pied { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+  /* Réglages */
+  dialog { border: 0; border-radius: 18px; padding: 0; width: min(92vw, 440px); background: var(--card); color: var(--text); }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog form { padding: 18px; }
+  dialog h3 { margin: 0 0 6px; }
+  dialog p { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  dialog label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  dialog input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font-size: 16px; }
+  .boutons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+  .boutons button { border: 0; padding: 10px 16px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+  .principal { background: var(--agent); color: #fff; }
+  .secondaire { background: var(--chip); color: var(--text); }
+  .chargement { opacity: .55; transition: opacity .2s; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Agent IA</h1>
+      <div class="maj" id="maj">Portefeuille fictif</div>
+    </div>
+    <div class="actions">
+      <button class="icone" id="btn-maj" aria-label="Actualiser">↻</button>
+      <button class="icone" id="btn-reglages" aria-label="Réglages">⚙︎</button>
+    </div>
+  </header>
+  <div id="alerte"></div>
+  <div id="contenu"></div>
+  <div class="pied">Simulation à but d'apprentissage. Aucun ordre réel.</div>
+</main>
+
+<dialog id="reglages">
+  <form method="dialog" id="form-reglages">
+    <h3>Connexion au dépôt</h3>
+    <p>L'appli lit le fichier <code>state/dashboard.json</code> de votre dépôt GitHub. Le jeton reste uniquement sur ce téléphone.</p>
+    <label for="f-depot">Dépôt (propriétaire/nom)</label>
+    <input id="f-depot" placeholder="Gaetan0098/Agent-IA" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="f-branche">Branche</label>
+    <input id="f-branche" placeholder="main" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="f-jeton">Jeton GitHub (lecture seule)</label>
+    <input id="f-jeton" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="boutons">
+      <button class="secondaire" value="annuler" type="submit">Annuler</button>
+      <button class="principal" value="ok" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const CLE = "agent-ia-reglages", CLE_CACHE = "agent-ia-donnees";
+  const DEMO = new URLSearchParams(location.search).has("demo");
+  const $ = (id) => document.getElementById(id);
+  const fmtEur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+  const fmtEur0 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const fmtNb = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 6 });
+  const fmtPct = (x, signe = true) => (signe && x > 0 ? "+" : "") +
+    new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x) + " %";
+  const fmtDate = (s, opts = { day: "numeric", month: "short" }) =>
+    new Date(s + (s.length === 10 ? "T12:00:00" : "")).toLocaleDateString("fr-FR", opts);
+  const classe = (x) => (x > 0.004 ? "up" : x < -0.004 ? "down" : "");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Stockage local : peut être indisponible (navigation privée) → on continue sans.
+  const lire = (cle) => { try { return JSON.parse(localStorage.getItem(cle) || "null"); } catch { return null; } };
+  const ecrire = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch {} };
+
+  let reglages = lire(CLE) || { depot: "", branche: "main", jeton: "" };
+  let donnees = null, periode = "tout";
+
+  async function charger() {
+    $("contenu").classList.add("chargement");
+    $("alerte").innerHTML = "";
+    try {
+      let d;
+      if (DEMO) {
+        d = await (await fetch("demo.json", { cache: "no-store" })).json();
+      } else {
+        if (!reglages.depot) { ouvrirReglages(); throw new Error("Renseignez votre dépôt dans les réglages ⚙︎."); }
+        const url = `https://api.github.com/repos/${reglages.depot}/contents/state/dashboard.json?ref=${encodeURIComponent(reglages.branche || "main")}`;
+        const entetes = { Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" };
+        if (reglages.jeton) entetes.Authorization = `Bearer ${reglages.jeton}`;
+        const rep = await fetch(url, { headers: entetes, cache: "no-store" });
+        if (rep.status === 401) throw new Error("Jeton refusé : vérifiez-le dans les réglages ⚙︎ (expiré ou mal copié ?).");
+        if (rep.status === 404) throw new Error("Fichier introuvable : vérifiez le nom du dépôt, l'accès du jeton à ce dépôt, ou attendez le premier lancement de l'agent.");
+        if (rep.status === 403) throw new Error("Accès refusé ou limite GitHub atteinte. Réessayez dans quelques minutes.");
+        if (!rep.ok) throw new Error(`Erreur GitHub ${rep.status}.`);
+        d = await rep.json();
+      }
+      donnees = d;
+      ecrire(CLE_CACHE, d);
+    } catch (e) {
+      const cache = lire(CLE_CACHE);
+      if (!donnees && cache) donnees = cache;
+      $("alerte").innerHTML = `<div class="alerte">${esc(e.message || e)}${donnees ? "<br>Affichage des dernières données enregistrées." : ""}</div>`;
+    }
+    $("contenu").classList.remove("chargement");
+    if (donnees) afficher(donnees);
+  }
+
+  function afficher(d) {
+    const cap = d.capital_initial, a = d.agent, r = d.reference;
+    const perfA = 100 * (a.valeur_nette_estimee / cap - 1), perfR = 100 * (r.valeur_nette_estimee / cap - 1);
+    const ecart = a.valeur_nette_estimee - r.valeur_nette_estimee;
+    $("maj").textContent = `Mis à jour le ${new Date(d.mis_a_jour).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
+
+    let h = `
+    <section class="card hero">
+      <div class="label">Valeur nette de l'agent</div>
+      <div class="valeur">${fmtEur.format(a.valeur_nette_estimee)}</div>
+      <div class="perf ${classe(perfA)}">${fmtPct(perfA)} depuis le ${fmtDate(d.date_debut, { day: "numeric", month: "long" })}</div>
+      <div class="duo">
+        <div class="mini"><div class="k"><span class="pastille ref"></span>Référence S&amp;P 500</div>
+          <div class="v">${fmtEur.format(r.valeur_nette_estimee)}</div>
+          <div class="perf ${classe(perfR)}" style="font-size:13px">${fmtPct(perfR)}</div></div>
+        <div class="mini"><div class="k">Écart agent − référence</div>
+          <div class="v ${classe(ecart)}">${ecart > 0 ? "+" : ""}${fmtEur.format(ecart)}</div>
+          <div class="s" style="font-size:12px;color:var(--muted)">${ecart >= 0 ? "l'agent fait mieux" : "la référence fait mieux"}</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Évolution (valeur nette)</h2>
+      <div class="periodes" id="periodes">
+        ${[["1m", "1 mois"], ["3m", "3 mois"], ["tout", "Tout"]].map(([k, t]) =>
+          `<button data-p="${k}" class="${k === periode ? "actif" : ""}">${t}</button>`).join("")}
+      </div>
+      <div class="graph" id="graph"><div class="bulle" id="bulle"></div></div>
+      <div class="legende"><span><span class="pastille agent"></span>Agent IA</span>
+        <span><span class="pastille ref"></span>Référence (ETF S&amp;P 500 gardé)</span></div>
+    </section>`;
+
+    // Positions
+    h += `<section class="card"><h2>Positions</h2>`;
+    if (a.positions.length) {
+      h += a.positions.map((p) => {
+        const pv = p.plus_value_latente_eur, pvPct = 100 * pv / p.prix_de_revient_eur;
+        return `<div class="ligne">
+          <div><div class="t">${esc(p.ticker)}</div><div class="s">${fmtNb.format(p.quantite)} × ${fmtEur.format(p.prix_eur)} · ${fmtPct(100 * p.poids, false)}</div></div>
+          <div class="r"><div class="t">${fmtEur.format(p.valeur_eur)}</div><div class="s ${classe(pv)}">${pv > 0 ? "+" : ""}${fmtEur.format(pv)} (${fmtPct(pvPct)})</div></div>
+          <div class="poids"><i style="width:${Math.min(100, 100 * p.poids).toFixed(1)}%"></i></div>
+        </div>`;
+      }).join("");
+    } else h += `<div class="vide">Aucune position pour l'instant.</div>`;
+    h += `<div class="ligne"><div><div class="t">Espèces</div></div><div class="r t">${fmtEur.format(a.especes)}</div></div>
+      <div class="ligne"><div class="s">Frais payés · dividendes nets</div><div class="r s">${fmtEur.format(a.frais_payes)} · ${fmtEur.format(a.dividendes_nets_recus)}</div></div>
+      </section>`;
+
+    // Ordres en attente
+    if (d.ordres_en_attente.length) {
+      h += `<section class="card"><h2>Ordres pour la prochaine ouverture</h2>` +
+        d.ordres_en_attente.map((o) => `<div class="jour"><span class="ordre ${o.sens}">${o.sens} ${o.quantite} ${esc(o.ticker)}</span>
+          <div class="raison">${esc(o.raison)}</div></div>`).join("") + `</section>`;
+    }
+
+    // Journal
+    const jours = [...d.journal].reverse();
+    h += `<section class="card"><h2>Journal de l'agent</h2><div id="journal">` +
+      jours.map((e, i) => `<div class="jour" ${i >= 5 ? 'data-cache="1" hidden' : ""}>
+        <div class="d">${fmtDate(e.date, { weekday: "long", day: "numeric", month: "long" })}</div>
+        <p>${esc(e.resume)}</p>
+        ${(e.ordres || []).map((o) => `<span class="ordre ${o.sens}">${o.sens} ${o.quantite} ${esc(o.ticker)}</span><div class="raison">${esc(o.raison)}</div>`).join("")}
+      </div>`).join("") + `</div>` +
+      (jours.length > 5 ? `<button class="plus" id="plus">Voir les jours précédents</button>` : "") + `</section>`;
+
+    // Derniers ordres exécutés
+    const faits = [...d.derniers_ordres].reverse().filter((o) => o.statut === "execute").slice(0, 8);
+    if (faits.length) {
+      h += `<section class="card"><h2>Derniers ordres exécutés</h2>` + faits.map((o) => `<div class="ligne">
+        <div><div class="t"><span class="ordre ${o.sens}" style="margin:0">${o.sens} ${fmtNb.format(o.quantite)} ${esc(o.ticker)}</span></div>
+          <div class="s">${fmtDate(o.date_execution, { day: "numeric", month: "short", year: "numeric" })} · ${fmtEur.format(o.prix_eur)} · frais ${fmtEur.format(o.frais_eur)}</div></div>
+        <div class="r">${o.plus_value_eur != null ? `<div class="${classe(o.plus_value_eur)}">${o.plus_value_eur > 0 ? "+" : ""}${fmtEur.format(o.plus_value_eur)}</div>` : `<div>${fmtEur.format(o.montant_eur)}</div>`}</div>
+      </div>`).join("") + `</section>`;
+    }
+
+    // Leçons + coût
+    h += `<section class="card"><h2>Leçons retenues par l'agent</h2>${d.lecons ? `<p class="lecons">${esc(d.lecons)}</p>` : `<div class="vide">Pas encore de leçons.</div>`}</section>`;
+    const part = Math.min(100, 100 * d.cout_ia_usd_mois / (d.budget_ia_usd_mois || 1));
+    h += `<section class="card"><h2>Coût de l'IA</h2>
+      <div>${d.cout_ia_usd_mois.toFixed(2).replace(".", ",")} $ ce mois-ci sur ${String(d.budget_ia_usd_mois).replace(".", ",")} $ de budget</div>
+      <div class="jauge"><i style="width:${part.toFixed(1)}%"></i></div>
+      <div class="s" style="color:var(--muted);font-size:12.5px">Total depuis le début : ${Number(d.cout_ia_usd_cumule).toFixed(2).replace(".", ",")} $</div></section>`;
+
+    $("contenu").innerHTML = h;
+    $("periodes").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      periode = b.dataset.p;
+      $("periodes").querySelectorAll("button").forEach((x) => x.classList.toggle("actif", x === b));
+      graphique(d.historique);
+    });
+    const plus = $("plus");
+    if (plus) plus.addEventListener("click", () => {
+      document.querySelectorAll('[data-cache="1"]').forEach((x) => (x.hidden = false));
+      plus.remove();
+    });
+    graphique(d.historique);
+  }
+
+  function graphique(histo) {
+    const zone = $("graph");
+    let pts = histo;
+    if (periode !== "tout" && pts.length) {
+      const fin = new Date(pts[pts.length - 1].date);
+      const debut = new Date(fin); debut.setMonth(debut.getMonth() - (periode === "1m" ? 1 : 3));
+      pts = pts.filter((p) => new Date(p.date) >= debut);
+    }
+    zone.querySelector("svg")?.remove();
+    if (pts.length < 2) {
+      zone.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 300 60"><text x="0" y="30" class="axe">Le graphique apparaîtra après deux jours de données.</text></svg>`);
+      return;
+    }
+    const W = zone.clientWidth || 320, H = 210, g = 44, d = 66, hh = 12, b = 24;
+    const vals = pts.flatMap((p) => [p.agent_net, p.reference_net]);
+    let min = Math.min(...vals), max = Math.max(...vals);
+    const pad = Math.max((max - min) * 0.12, 5); min -= pad; max += pad;
+    const x = (i) => g + (i / (pts.length - 1)) * (W - g - d);
+    const y = (v) => hh + (1 - (v - min) / (max - min)) * (H - hh - b);
+    const chemin = (k) => pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
+
+    const graduations = [0, 1, 2, 3].map((i) => min + (i / 3) * (max - min));
+    const ix = [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+    let ya = y(pts.at(-1).agent_net), yr = y(pts.at(-1).reference_net);
+    if (Math.abs(ya - yr) < 15) { const m = (ya + yr) / 2, s = ya <= yr ? -1 : 1; ya = m + s * 7.5; yr = m - s * 7.5; }
+
+    const svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Valeur nette de l'agent et de la référence">
+      ${graduations.map((v) => `<line class="grille" x1="${g}" x2="${W - d}" y1="${y(v)}" y2="${y(v)}"/>
+        <text class="axe" x="${g - 6}" y="${y(v) + 4}" text-anchor="end">${fmtEur0.format(v).replace(/\s?€/, "")}</text>`).join("")}
+      ${ix.map((i, n) => `<text class="axe" x="${x(i)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][n]}">${fmtDate(pts[i].date)}</text>`).join("")}
+      <path d="${chemin("reference_net")}" fill="none" stroke="var(--ref)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="${chemin("agent_net")}" fill="none" stroke="var(--agent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <text class="etiq" x="${W - d + 6}" y="${ya + 4}">Agent</text>
+      <text class="etiq" x="${W - d + 6}" y="${yr + 4}">Réf.</text>
+      <g id="curseur" style="display:none">
+        <line id="c-l" y1="${hh}" y2="${H - b}" stroke="var(--muted)" stroke-width="1"/>
+        <circle id="c-a" r="4.5" fill="var(--agent)" stroke="var(--card)" stroke-width="2"/>
+        <circle id="c-r" r="4.5" fill="var(--ref)" stroke="var(--card)" stroke-width="2"/>
+      </g>
+      <rect id="cible" x="${g}" y="0" width="${W - g - d}" height="${H}" fill="transparent"/>
+    </svg>`;
+    zone.insertAdjacentHTML("afterbegin", svg);
+
+    const cible = zone.querySelector("#cible"), curseur = zone.querySelector("#curseur"), bulle = $("bulle");
+    const montrer = (ev) => {
+      const rect = zone.querySelector("svg").getBoundingClientRect();
+      const px = (ev.clientX - rect.left) * (W / rect.width);
+      const i = Math.max(0, Math.min(pts.length - 1, Math.round(((px - g) / (W - g - d)) * (pts.length - 1))));
+      const p = pts[i];
+      curseur.style.display = "";
+      zone.querySelector("#c-l").setAttribute("x1", x(i)); zone.querySelector("#c-l").setAttribute("x2", x(i));
+      for (const [id, k] of [["#c-a", "agent_net"], ["#c-r", "reference_net"]]) {
+        const c = zone.querySelector(id); c.setAttribute("cx", x(i)); c.setAttribute("cy", y(p[k]));
+      }
+      bulle.innerHTML = `${fmtDate(p.date, { day: "numeric", month: "short", year: "numeric" })}<br>Agent ${fmtEur.format(p.agent_net)}<br>Réf. ${fmtEur.format(p.reference_net)}`;
+      bulle.style.display = "block";
+      const gauche = (x(i) / W) * rect.width;
+      bulle.style.left = Math.max(70, Math.min(rect.width - 70, gauche)) + "px";
+      bulle.style.top = "-62px";
+    };
+    const cacher = () => { curseur.style.display = "none"; bulle.style.display = "none"; };
+    cible.addEventListener("pointermove", montrer);
+    cible.addEventListener("pointerdown", montrer);
+    cible.addEventListener("pointerleave", cacher);
+  }
+
+  // Réglages
+  function ouvrirReglages() {
+    $("f-depot").value = reglages.depot || "";
+    $("f-branche").value = reglages.branche || "main";
+    $("f-jeton").value = reglages.jeton || "";
+    if (!$("reglages").open) $("reglages").showModal();
+  }
+  $("form-reglages").addEventListener("submit", (ev) => {
+    if (ev.submitter && ev.submitter.value === "ok") {
+      reglages = {
+        depot: $("f-depot").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, ""),
+        branche: $("f-branche").value.trim() || "main",
+        jeton: $("f-jeton").value.trim(),
+      };
+      ecrire(CLE, reglages);
+      setTimeout(charger, 50);
+    }
+  });
+  $("btn-reglages").addEventListener("click", ouvrirReglages);
+  $("btn-maj").addEventListener("click", charger);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && donnees) charger(); });
+  let largeur = window.innerWidth;
+  window.addEventListener("resize", () => { if (donnees && window.innerWidth !== largeur) { largeur = window.innerWidth; graphique(donnees.historique); } });
+
+  const cache = lire(CLE_CACHE);
+  if (cache && !DEMO) { donnees = cache; afficher(cache); }
+  charger();
+})();
+</script>
+</body>
+</html>
